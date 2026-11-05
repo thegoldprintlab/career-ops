@@ -1,0 +1,423 @@
+# career-ops portals.yml — configured for M. Arif Asyraf (WFM / Operations Analyst, remote)
+# Strategy: reverse-ATS scan (scan-ats-full.mjs) is the primary discovery engine.
+
+# -- Posting freshness --
+max_posting_age_days: 21
+
+# -- Title filter --
+title_filter:
+  positive:
+    # -- Teras: WFM / RTA / Planning --
+    - "Workforce Management"
+    - "WFM"
+    - "Real Time Analyst"
+    - "Real-Time Analyst"
+    - "Real Time"
+    - "RTA"
+    - "Capacity Planning"
+    - "Resource Planning"
+    - "Demand Planning"
+    - "Forecast Analyst"
+    - "Forecasting Analyst"
+    - "Scheduling Analyst"
+    - "Planning Analyst"
+    - "Workforce Analyst"
+    - "Workforce Planning"
+    - "People Analytics"
+    - "Resource Management"
+    - "Business Intelligence"
+    - "Capacity Planner"
+    - "Service Delivery Analyst"
+    - "Workforce Planning"
+    - "People Analytics"
+    - "Resource Management"
+    - "Business Intelligence"
+    - "Capacity Planner"
+    - "Service Delivery Analyst"
+    - "Workforce Planning"
+    - "People Analytics"
+    - "Resource Management"
+    - "Business Intelligence"
+    - "Capacity Planner"
+    - "Service Delivery Analyst"
+    # -- Ops / analyst seangkatan --
+    - "Operations Analyst"
+    - "Business Analyst"
+    - "Data Analyst"
+    - "Reporting Analyst"
+    - "Operations Coordinator"
+    - "Operations Specialist"
+    - "Support Analyst"
+    - "Ops Analyst"
+    # NOTA (5 Nov 2026): token longgar "Operations", "word:Analyst" dan "data"
+    # DIBUANG dari sini. Ia menangkap Treasury Operations, Pharmacy Operations,
+    # Operator I Production, Procurement Transformation — 9/10 lead tersasar.
+    # Tapisan akhir sekarang dibuat di ~/.hermes/scripts/joblanes.py (lane gate),
+    # jadi title_filter hanya perlu cukup luas untuk discovery.
+    # -- CS / contact centre --
+    - "Contact Centre"
+    - "Contact Center"
+    - "Customer Operations"
+    - "Support Operations"
+    - "Customer Support"
+    - "Customer Service"
+    - "Customer Success"
+    - "Back Office"
+    - "Back-Office"
+    # -- Lane sisi (bos 5 Nov 2026: "selain analyst apa lagi") --
+    # Frasa spesifik sahaja. "Manager" secara umum TIDAK dimasukkan.
+    - "Service Delivery Manager"
+    - "Client Service Manager"
+    - "Incident Manager"
+    - "Problem Manager"
+    - "Customer Experience Manager"
+    - "Customer Care Manager"
+    - "Continuous Improvement"
+    - "Process Improvement"
+    - "Business Process"
+    - "Program Manager"
+    - "Programme Manager"
+    - "Project Manager"
+    - "Program Coordinator"
+    - "Project Coordinator"
+    - "PMO"
+    - "Technical Account Manager"
+    - "Customer Success Manager"
+    - "Client Success"
+    - "Product Specialist"
+    - "Application Support"
+    - "Power BI"
+    - "BI Developer"
+    - "Reporting Lead"
+    - "Workforce Manager"
+    - "Resource Manager"
+    - "Demand Planning"
+    - "Demand Planner"
+  negative:
+    # -- Bidang lain (bukan bos) --
+    - "Software Engineer"
+    - "Developer"
+    - "Full Stack"
+    - "Frontend"
+    - "Backend"
+    - "DevOps"
+    - "Engineer"
+    - "Architect"
+    - "Data Scientist"
+    - "Machine Learning"
+    - "Consultant"
+    - "CRM"
+    - "Dynamics"
+    - "Salesforce"
+    - "SAP"
+    - "Oracle"
+    - "Security"
+    - "Nurse"
+    - "Registered Nurse"
+    - "Physician"
+    - "Teacher"
+    - "Tutor"
+    - "Instructor"
+    - "Professor"
+    - "Accountant"
+    - "Finance"
+    - "Lawyer"
+    - "Designer"
+    - "writer"
+    - "Account Executive"
+    - "Sales Representative"
+    - "Sales Manager"
+    - "Business Development"
+    - "Recruiter"
+    - "Talent Acquisition"
+    - "Marketing Manager"
+    - "Marketing"
+    - "People Operations"
+    - "HR"
+    - "Human Resources"
+    - "Talent"
+    - "Payroll"
+    # -- Domain luar resume (finance/compliance/kesihatan/legal/retail) --
+    - "Compliance"
+    - "AML"
+    - "EDD"
+    - "KYC"
+    - "Chargeback"
+    - "Accounting"
+    - "Accountant"
+    - "Finance"
+    - "Financial"
+    - "Credit"
+    - "Risk"
+    - "Fraud"
+    - "Insurance"
+    - "Underwriting"
+    - "Tax"
+    - "Audit"
+    - "Brand Protection"
+    - "Marketplace"
+    - "Healthcare"
+    - "Medical"
+    - "Clinical"
+    - "AI Response"
+    - "Data Labeling"
+    - "Data Annotation"
+    - "Annotation"
+    - "Content Moderation"
+    - "Trust and Safety"
+    - "Trust & Safety"
+    - "Legal"
+    - "Retail"
+    - "Graphic Designer"
+    - "Copywriter"
+    # -- Bahasa selain English/Malay (bos hanya English + Malay) --
+    - "Japanese"
+    - "Korean"
+    - "Mandarin"
+    - "Cantonese"
+    - "Chinese"
+    - "German"
+    - "French"
+    - "Spanish"
+    - "Portuguese"
+    - "Italian"
+    - "Dutch"
+    - "Russian"
+    - "Arabic"
+    - "Thai"
+    - "Vietnamese"
+    - "Tagalog"
+    - "Hindi"
+    - "Bilingual"
+    # -- Level --
+    - "Internship"
+    - "word:Intern"
+    - "Junior"
+    - "Entry Level"
+    - "Entry-Level"
+    - "Trainee"
+    - "Apprentice"
+    - "Head of"
+    - "Director"
+    - "VP"
+    - "Vice President"
+    - "Chief"
+    - "Graduate"
+    # -- Seniority guard: buang over/under-level yang tak padan (bos senior IC analyst) --
+    - "Junior"
+    - "Entry Level"
+    - "Entry-Level"
+    - "Trainee"
+    - "Apprentice"
+    - "Head of"
+    - "Director"
+    - "VP"
+    - "Vice President"
+    - "Chief"
+    - "Graduate"
+
+# -- Location filter --
+# Home region = Malaysia; accept worldwide-remote tokens. Never penalize missing data.
+location_filter:
+  always_allow:
+    - "Malaysia"
+    - "Melaka"
+    - "Kuala Lumpur"
+  allow:
+    - "Remote"
+    - "Worldwide"
+    - "Anywhere"
+    - "Global"
+    - "APAC"
+    - "Asia"
+    - "Malaysia"
+    - "Singapore"
+
+# -- Search queries (broad discovery; enabled selectively) --
+search_queries:
+  - name: WFM / Real-Time Analyst — remote global
+    query: 'site:boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com "Workforce Management" OR "Real Time Analyst" OR "Capacity Planning" remote worldwide'
+    enabled: true
+  - name: Contact Centre Ops Analyst — remote global
+    query: 'site:boards.greenhouse.io OR site:jobs.ashbyhq.com "Contact Center" OR "Customer Operations" OR "Support Operations" analyst remote worldwide'
+    enabled: true
+  - name: WFM / Ops Analyst — global
+    query: '"Workforce Management" OR "Real Time Analyst" OR "Capacity Planning" OR "Operations Analyst" remote worldwide'
+    enabled: true
+  - name: Business/Data Analyst — remote APAC
+    query: 'site:jobs.lever.co OR site:jobs.ashbyhq.com "Business Analyst" OR "Data Analyst" OR "Reporting Analyst" ("APAC" OR "Asia" OR "Malaysia" OR "worldwide") remote'
+    enabled: true
+
+# -- Tracked companies (reverse-ATS scan is primary; keep this light) --
+tracked_companies:
+  - name: Automattic
+    careers_url: https://automattic.com/work-with-us/
+    enabled: false
+  - name: GitLab
+    careers_url: https://about.gitlab.com/jobs/
+    enabled: false
+
+# -- Job boards / aggregators — dense remote feeds (primary discovery) --
+job_boards:
+  - name: Himalayas
+    provider: himalayas
+    enabled: true
+  - name: RemoteOK
+    provider: remoteok
+    enabled: true
+  - name: Remotive
+    provider: remotive
+    enabled: true
+  - name: We Work Remotely
+    provider: weworkremotely
+    enabled: true
+  - name: Jobicy
+    provider: jobicy
+    enabled: true
+  - name: Working Nomads
+    provider: workingnomads
+    enabled: true
+  - name: NoDesk
+    provider: nodesk
+    enabled: true
+  - name: Remotli
+    provider: remotli
+    enabled: true
+  - name: Jobspresso
+    provider: jobspresso
+    enabled: true
+  - name: 4 Day Week
+    provider: 4dayweek
+    enabled: true
+  # Jobstreet Malaysia — host MESTI my.jobstreet.com. Guna id.jobstreet.com
+  # (default provider) + siteKey MY-Main menghasilkan URL id.jobstreet.com/id/job/…
+  # untuk jawatan Malaysia — pautan salah market.
+  - name: Jobstreet MY — WFM
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "workforce management"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
+  - name: Jobstreet MY — Workforce Planning
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "workforce planning"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
+  - name: Jobstreet MY — People Analytics
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "people analytics"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
+  - name: Jobstreet MY — Operations Analyst
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "operations analyst"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
+  - name: Jobstreet MY — Sales Operations Analyst
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "sales operations analyst"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
+  - name: Jobstreet MY — Business Intelligence
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "business intelligence analyst"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
+
+  # -- Lane sisi (bos 5 Nov 2026: "selain analyst apa lagi"). Tajuk yang guna
+  #    skil SAMA tapi label lain — gaji lebih tinggi sebab title, bukan sebab
+  #    bidang baharu. searchKeywords mesti frasa penuh (API ini full-text). --
+  - name: Jobstreet MY — Service Delivery Manager
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "service delivery manager"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
+
+  - name: Jobstreet MY — Customer Success Manager
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "customer success manager"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
+
+  - name: Jobstreet MY — Continuous Improvement
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "continuous improvement"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
+
+  - name: Jobstreet MY — Workforce Manager
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "workforce manager"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
+
+  - name: Jobstreet MY — Remote Operations
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "remote operations"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
+
+  - name: Jobstreet MY — Work From Home
+    provider: jobstreet
+    api: https://my.jobstreet.com/api/jobsearch/v5/search
+    searchKeywords: "work from home"
+    siteKey: MY-Main
+    maxPages: 2
+    appendWorkArrangement: true
+    appendSalary: true
+    excludeWorkArrangements: ["On-site"]
+    enabled: true
