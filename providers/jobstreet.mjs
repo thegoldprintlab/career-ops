@@ -181,7 +181,7 @@ function toEpochMs(value) {
  * @param {any} item — raw v5 API result item
  * @param {string} origin — scheme + hostname for building job detail URLs
  * @param {string} fallbackCompany — company name fallback from the portal entry
- * @param {{appendWorkType?: boolean}} [options] - Whether to append the listing's work type to its title.
+ * @param {{appendWorkType?: boolean, appendWorkArrangement?: boolean, appendSalary?: boolean, excludeWorkArrangements?: string[]}} [options] - Title decoration + scan-time exclusion.
  *   title with the listing's `workTypes` (e.g. "[Part time]"); off by default
  * @returns {import('./_types.js').Job|null}
  */
@@ -203,6 +203,37 @@ export function parseJobstreetItem(
           .filter(Boolean)
       : [];
     if (types.length) title = `${title} [${types.join(", ")}]`;
+  }
+
+  // SEEK gives work arrangement per listing (On-site / Hybrid / Remote). Without
+  // it in the title, downstream has to scrape the job page to learn the mode —
+  // and my.jobstreet.com returns 403 to datacentre IPs, so every Malaysia lead
+  // lands as "mode unknown" and can never qualify. Appending the label to the
+  // title is what makes `excludeWorkArrangements` and mode detection work.
+  const arrangements = Array.isArray(item.workArrangements?.data)
+    ? /** @type {unknown[]} */ (item.workArrangements.data)
+        .map((a) => String(a?.label?.text ?? a?.label ?? "").trim())
+        .filter(Boolean)
+    : [];
+
+  if (options.appendWorkArrangement && arrangements.length) {
+    title = `${title} [${arrangements.join(", ")}]`;
+  }
+
+  // SEEK's salaryLabel. Many Malaysia advertisers leave it blank; when present
+  // it is the ONLY salary source we have (the job page is unreachable).
+  const salaryLabel = String(item.salaryLabel ?? "").trim();
+  if (options.appendSalary && salaryLabel) {
+    title = `${title} [${salaryLabel}]`;
+  }
+
+  // Hard drop at scan time: a 100% on-site posting is not a lead for this
+  // profile. Filtering here (not downstream) keeps pipeline.md honest.
+  const excluded = Array.isArray(options.excludeWorkArrangements)
+    ? options.excludeWorkArrangements.map((x) => String(x).toLowerCase())
+    : [];
+  if (excluded.length && arrangements.some((a) => excluded.includes(a.toLowerCase()))) {
+    return null;
   }
 
   // Build job URL from the job ID — path prefix depends on the market host
@@ -301,6 +332,11 @@ export default {
     const maxPages = Math.min(entryMaxPages, probeCap ?? Infinity);
     const fallbackCompany = entry.name || "";
     const appendWorkType = entry.appendWorkType === true;
+    const appendWorkArrangement = entry.appendWorkArrangement === true;
+    const appendSalary = entry.appendSalary === true;
+    const excludeWorkArrangements = Array.isArray(entry.excludeWorkArrangements)
+      ? entry.excludeWorkArrangements
+      : [];
 
     /** @type {JobstreetJobs} */
     const allJobs = [];
@@ -347,6 +383,9 @@ export default {
       for (const item of data) {
         const job = parseJobstreetItem(item, origin, fallbackCompany, {
           appendWorkType,
+          appendWorkArrangement,
+          appendSalary,
+          excludeWorkArrangements,
         });
         if (job) allJobs.push(job);
       }
